@@ -22,13 +22,14 @@ def get_or_create_store():
     return client.file_search_stores.create(config={"display_name": STORE_NAME})
 
 
-def upload_file(store, path):
+def upload_file(store, path, metadata=None):
     op = client.file_search_stores.upload_to_file_search_store(
         file=str(path),
         file_search_store_name=store.name,
         config={
             "display_name": path.name,
             "mime_type": "text/markdown",
+            "custom_metadata": metadata or [],
             "chunking_config": {
                 "white_space_config": {
                     "max_tokens_per_chunk": CHUNK_TOKENS,
