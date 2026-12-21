@@ -1,0 +1,15 @@
+
+name: Daily sync
+
+on:
+  schedule:
+    - cron: "0 1 * * *"   
+  workflow_dispatch:      # allows running it manually from the Actions tab
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t kb-sync .
+      - run: docker run -e GEMINI_API_KEY=${{ secrets.GEMINI_API_KEY }} kb-sync
