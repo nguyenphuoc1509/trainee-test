@@ -8,7 +8,7 @@ from google.genai import types
 load_dotenv()
 client = genai.Client(api_key=os.environ["API_KEY"])
 
-MODEL = "gemini-3.8-flash"
+MODEL = "gemini-3.5-flash-lite"
 STORE_NAME = "support-docs"
 
 SYSTEM_PROMPT = """You are OptiBot, the customer-support bot for OptiSigns.com.
